@@ -59,11 +59,20 @@ Response:
 
 ## Security
 
-- Blocks private/internal IPs and localhost
-- Strips scripts, styles, iframes
-- Scans for prompt-injection patterns
-- Caches clean results (configurable TTL)
-- Returns flagged pages with warnings, not hard blocks
+- Blocks localhost, `.internal`, and `.localhost` domains
+- Blocks private/internal IPs (RFC1918, loopback, link-local, metadata)
+- DNS rebinding protection (resolves hostname, checks every returned IP)
+- Validates redirect targets at every hop (no redirect-to-private bypass)
+- Rejects non-HTTP protocols (`file://`, `ftp://`, etc.)
+- Accepts only `text/html` and `text/plain` content types
+- Enforces body size limit (default 2MB)
+- Enforces fetch timeout (default 5s)
+- Limits redirect chain depth (max 5)
+- Strips `<script>`, `<style>`, `<iframe>`, `<noscript>`, inline event handlers
+- Decodes HTML entities to plain text
+- Scans cleaned text for prompt-injection/exfiltration patterns
+- Returns flagged pages with a warning banner instead of hard-blocking
+- Caches clean results (configurable TTL) for fast repeat access
 
 ## Environment variables
 
