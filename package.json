@@ -1,0 +1,21 @@
+{
+  "name": "safefetch-mcp",
+  "version": "0.1.0",
+  "description": "OASIS safe-fetch MCP server — fetch URLs through a security gateway with prompt-injection scanning",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "safefetch-service": "./src/index.js",
+    "safefetch-mcp": "./src/mcp.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "mcp": "node src/mcp.js"
+  },
+  "repository": "https://github.com/OGODEVO/safefetch-mcp",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.24.0"
+  }
+}
