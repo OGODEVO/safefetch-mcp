@@ -1,6 +1,6 @@
 # safe-fetch MCP
 
-OASIS safe-fetch — fetch URLs through a security gateway with prompt-injection scanning.
+OASIS safe-fetch — fetch URLs through a security gateway with prompt-injection/exfiltration scanning and HTML active-content stripping.
 
 ## Components
 
@@ -68,9 +68,10 @@ Response:
 - Enforces body size limit (default 2MB)
 - Enforces fetch timeout (default 5s)
 - Limits redirect chain depth (max 5)
-- Strips `<script>`, `<style>`, `<iframe>`, `<noscript>`, inline event handlers
+- Strips potentially executable or active HTML content: `<script>`, `<style>`, `<iframe>`, `<noscript>`, inline event handlers
 - Decodes HTML entities to plain text
 - Scans cleaned text for prompt-injection/exfiltration patterns
+- Does **not** perform full malware or antivirus scanning; treat it as an agent-safe web retrieval guard, not a binary/code security scanner
 - Returns flagged pages with a warning banner instead of hard-blocking
 - Caches clean results (configurable TTL) for fast repeat access
 

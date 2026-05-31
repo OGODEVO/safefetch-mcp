@@ -1,7 +1,7 @@
 {
   "name": "safefetch-mcp",
   "version": "0.1.0",
-  "description": "OASIS safe-fetch MCP server — fetch URLs through a security gateway with prompt-injection scanning",
+  "description": "OASIS safe-fetch MCP server — agent-safe URL fetching with prompt-injection scanning and active HTML stripping",
   "type": "module",
   "main": "src/index.js",
   "bin": {
